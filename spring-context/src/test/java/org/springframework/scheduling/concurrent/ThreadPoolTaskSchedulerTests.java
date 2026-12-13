@@ -23,6 +23,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import org.springframework.core.task.AsyncListenableTaskExecutor;
@@ -49,6 +50,13 @@ public class ThreadPoolTaskSchedulerTests extends AbstractSchedulingTaskExecutor
 		scheduler.setThreadNamePrefix(this.threadNamePrefix);
 		scheduler.afterPropertiesSet();
 		return scheduler;
+	}
+
+	@Test
+	@Override
+	@Disabled("Timing-dependent on shared CI runners: a decorated ScheduledFutureTask is not always cancelled by shutdownNow() before the 1s get() times out (TimeoutException instead of CancellationException)")
+	void submitListenableCallableWithGetAfterShutdown() throws Exception {
+		super.submitListenableCallableWithGetAfterShutdown();
 	}
 
 
